@@ -22,13 +22,13 @@ A command-line tool that generates SQL migrations by comparing your current data
 ### Using pipx (Recommended)
 
 ```bash
-pipx install git+ssh://git@github.com/username/sql-differ.git
+pipx install git+ssh://git@github.com/nasoooor29/mi-py.git
 ```
 
 Or with HTTPS:
 
 ```bash
-pipx install git+https://github.com/username/sql-differ.git
+pipx install git+https://github.com/nasoooor29/mi-py.git
 ```
 
 ### Development Installation
@@ -36,15 +36,15 @@ pipx install git+https://github.com/username/sql-differ.git
 Clone and install in development mode:
 
 ```bash
-git clone git@github.com:username/sql-differ.git
-cd sql-differ
+git clone git@github.com:nasoooor29/mi-py.git
+cd mi-py 
 uv sync
 ```
 
 Then use with `uv run`:
 
 ```bash
-uv run sql-differ --help
+uv run mi-py --help
 ```
 
 ## Quick Start
@@ -56,7 +56,7 @@ Create a file with your new schema (e.g., `schema.sql`):
 ```sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username TEXT NOT NULL,
+  nasoooor29TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   password TEXT NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -66,7 +66,7 @@ CREATE TABLE users (
 ### 2. Generate the migration
 
 ```bash
-sql-differ migrate /path/to/your/database.db schema.sql migrations/ \
+mi-py migrate /path/to/your/database.db schema.sql migrations/ \
   --type goose \
   --prefix numbering \
   --name "add_user_fields"
@@ -110,7 +110,7 @@ ALTER TABLE users DROP COLUMN password;
 Generate a migration from your database and new schema:
 
 ```bash
-sql-differ migrate <database.db> <new_schema.sql> <output_path> [OPTIONS]
+mi-py migrate <database.db> <new_schema.sql> <output_path> [OPTIONS]
 ```
 
 **Arguments:**
@@ -133,30 +133,30 @@ sql-differ migrate <database.db> <new_schema.sql> <output_path> [OPTIONS]
 
 ```bash
 # Basic usage (goose format, no prefix)
-sql-differ migrate ./app.db ./schema.sql ./migrations/my_changes.sql
+mi-py migrate ./app.db ./schema.sql ./migrations/my_changes.sql
 
 # Goose with auto-incrementing numbers
-sql-differ migrate ./app.db ./schema.sql ./migrations/ \
+mi-py migrate ./app.db ./schema.sql ./migrations/ \
   --type goose \
   --prefix numbering \
   --name "add_users"
 # Creates: migrations/001_add_users.sql
 
 # Flyway with timestamp prefix
-sql-differ migrate ./app.db ./schema.sql ./migrations/ \
+mi-py migrate ./app.db ./schema.sql ./migrations/ \
   --type flyway \
   --prefix timestamp \
   --name "add_posts_table"
 # Creates: migrations/V1765962594_add_posts_table.sql
 
 # Plain SQL format with auto-numbering
-sql-differ migrate /home/user/db.sqlite /home/user/schema.sql /home/user/migrations/ \
+mi-py migrate /home/user/db.sqlite /home/user/schema.sql /home/user/migrations/ \
   --type plain \
   --prefix numbering
 # Creates: migrations/001_schema_changes.sql
 
 # Output to specific file
-sql-differ migrate ../../db.db ../../schemas/desired.sql ../../migration.sql
+mi-py migrate ../../db.db ../../schemas/desired.sql ../../migration.sql
 ```
 
 ### Generate Command
@@ -164,7 +164,7 @@ sql-differ migrate ../../db.db ../../schemas/desired.sql ../../migration.sql
 Export current database schema to a file:
 
 ```bash
-sql-differ generate <database.db> [output_path]
+mi-py generate <database.db> [output_path]
 ```
 
 **Arguments:**
@@ -175,10 +175,10 @@ sql-differ generate <database.db> [output_path]
 
 ```bash
 # Export to default schema.sql
-sql-differ generate ./app.db
+mi-py generate ./app.db
 
 # Export to custom path
-sql-differ generate ./app.db ./schemas/current.sql
+mi-py generate ./app.db ./schemas/current.sql
 ```
 
 ## How It Works
@@ -256,7 +256,7 @@ goose -dir migrations sqlite3 ./app.db up
 ## Project Structure
 
 ```
-sql-differ/
+mi-py/
 ├── sql_differ/
 │   ├── __init__.py          # Package initialization
 │   ├── cli.py               # CLI commands
@@ -276,7 +276,7 @@ A `migrate.sh` script is included for quick access:
 ./migrate.sh /path/to/database.db schema.sql migrations/001_changes.sql
 ```
 
-(This is equivalent to `sql-differ migrate ...`)
+(This is equivalent to `mi-py migrate ...`)
 
 ## Limitations
 
@@ -316,4 +316,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Support
 
-For issues and questions, please visit: https://github.com/username/sql-differ/issues
+For issues and questions, please visit: https://github.com/nasoooor29/mi-py/issues
