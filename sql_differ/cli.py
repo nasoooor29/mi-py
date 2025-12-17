@@ -6,7 +6,11 @@ from pathlib import Path
 import click
 
 from .diff import generate_diff
-from .formatter import format_goose_migration
+from .formatter import (
+    format_migration,
+    get_migration_filename,
+    FORMATTERS,
+)
 from .schema import export_schema_to_file, get_temp_schema_file
 
 
@@ -39,13 +43,36 @@ def generate(db_path, output_path):
 @click.argument("db_path", type=click.Path(exists=True))
 @click.argument("new_schema", type=click.Path(exists=True))
 @click.argument("output_path", type=click.Path())
-def migrate(db_path, new_schema, output_path):
+@click.option(
+    "--type",
+    type=click.Choice(list(FORMATTERS.keys())),
+    default="goose",
+    help="Migration type (default: goose)",
+)
+@click.option(
+    "--prefix",
+    type=click.Choice(["none", "numbering", "timestamp"]),
+    default="none",
+    help="Filename prefix type (default: none)",
+)
+@click.option(
+    "--name",
+    default="schema_changes",
+    help="Migration name/description (default: schema_changes)",
+)
+def migrate(db_path, new_schema, output_path, type, prefix, name):
     """Generate migration from database and new schema.
 
     \b
     DB_PATH: Path to SQLite database file (current state)
     NEW_SCHEMA: Path to desired schema SQL file
     OUTPUT_PATH: Where to save the migration file
+
+    \b
+    Examples:
+      sql-differ migrate db.db schema.sql migration.sql
+      sql-differ migrate db.db schema.sql migration.sql --type goose --prefix numbering --name add_users
+      sql-differ migrate db.db schema.sql migration.sql --type flyway --prefix timestamp
     """
     try:
         # Get current schema from database
@@ -57,14 +84,31 @@ def migrate(db_path, new_schema, output_path):
         )
 
         # Format as migration
-        migration_content = format_goose_migration(up_stmts, down_stmts)
+        migration_content = format_migration(up_stmts, down_stmts, migration_type=type)
 
-        # Write output
+        # Determine output filename if needed
         output_file = Path(output_path)
+
+        # If output_path is a directory, generate filename
+        if output_path.endswith(("/", "\\")):
+            output_file = (
+                output_file.parent if not output_file.parent.exists() else output_file
+            )
+            migrations_dir = str(output_file)
+            filename = get_migration_filename(name, type, prefix, migrations_dir)
+            output_file = output_file / filename
+        elif prefix != "none":
+            # If prefix is specified but output is a file, still apply naming
+            migrations_dir = str(output_file.parent)
+            filename = get_migration_filename(name, type, prefix, migrations_dir)
+            output_file = output_file.parent / filename
+
+        # Create output directory if needed
         output_file.parent.mkdir(parents=True, exist_ok=True)
         output_file.write_text(migration_content)
 
         click.echo(f"✓ Migration generated: {output_file}")
+        click.echo(f"  Type: {type}, Prefix: {prefix}")
         click.echo("")
         click.echo("Content:")
         click.echo("---")
