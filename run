@@ -1,0 +1,2 @@
+clear;
+uv run main.py ./db_old.sql ./db_updated.sql sqlite
