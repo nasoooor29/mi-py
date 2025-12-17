@@ -9,7 +9,7 @@ description = "Generate database migrations by comparing SQL schemas"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-    {name = "Your Name", email = "your.email@example.com"}
+    {name = "Nasoooor", email = "naser@1jz.cc"}
 ]
 license = {text = "MIT"}
 keywords = ["database", "migration", "schema", "sql", "sqlite"]
@@ -44,9 +44,9 @@ dev = [
 sql-differ = "sql_differ.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/username/sql-differ"
-Repository = "https://github.com/username/sql-differ.git"
-Issues = "https://github.com/username/sql-differ/issues"
+Homepage = "https://github.com/nasoooor29/mi-py"
+Repository = "https://github.com/nasoooor29/mi-py.git"
+Issues = "https://github.com/nasoooor29/mi-py/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["sql_differ"]
