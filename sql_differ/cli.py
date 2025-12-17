@@ -89,16 +89,16 @@ def migrate(db_path, new_schema, output_path, type, prefix, name):
         # Determine output filename if needed
         output_file = Path(output_path)
 
-        # If output_path is a directory, generate filename
-        if output_path.endswith(("/", "\\")):
-            output_file = (
-                output_file.parent if not output_file.parent.exists() else output_file
-            )
+        # Check if output_path is a directory or should be treated as one
+        is_directory = output_file.is_dir() or output_path.endswith(("/", "\\"))
+
+        if is_directory:
+            # If it's a directory, generate filename inside it
             migrations_dir = str(output_file)
             filename = get_migration_filename(name, type, prefix, migrations_dir)
             output_file = output_file / filename
         elif prefix != "none":
-            # If prefix is specified but output is a file, still apply naming
+            # If prefix is specified but output is a file path, apply naming
             migrations_dir = str(output_file.parent)
             filename = get_migration_filename(name, type, prefix, migrations_dir)
             output_file = output_file.parent / filename
