@@ -1,9 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "sql-differ"
 version = "0.1.0"
-description = "Add your description here"
+description = "Generate database migrations by comparing SQL schemas"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.10"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+keywords = ["database", "migration", "schema", "sql", "sqlite"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Version Control",
+]
+
 dependencies = [
     "sqlglot>=28.4.1",
+    "click>=8.0.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=3.0",
+    "black>=22.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+sql-differ = "sql_differ.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/username/sql-differ"
+Repository = "https://github.com/username/sql-differ.git"
+Issues = "https://github.com/username/sql-differ/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sql_differ"]
